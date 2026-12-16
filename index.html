@@ -106,6 +106,10 @@ h3 small{font-size:12px}
 #body td{font-size:12px}
 }
 body #live>div{grid-template-columns:auto minmax(16px,1fr) 62px 52px}body #live>div label{min-width:51px}#live span{white-space:nowrap}
+#body td :is(button,input){box-sizing:border-box;width:44px;height:32px;margin:0;padding:0;vertical-align:middle;border-radius:6px;line-height:1;text-align:center}
+#body td input{margin-inline:4px;font-size:12px;font-variant-numeric:tabular-nums}
+#body td button{display:inline-grid;place-items:center;transform:none}
+#body td:has(input){white-space:nowrap}
 </style><canvas id="landscape" aria-hidden="true"></canvas><main><header><b>◓　POKÉIDLE MANAGER</b><small>Simulador de refino</small></header>
 <section id="entry">
 <div class="line"><div><h1>Simulador de refino</h1><p>Copie a ficha para ChatGPT no jogo e cole o texto completo abaixo.</p></div><img id="intro" alt="Charizard"></div>
