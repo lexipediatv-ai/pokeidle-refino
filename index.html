@@ -137,6 +137,13 @@ body #live>div{grid-template-columns:auto minmax(16px,1fr) 62px 52px}body #live>
 #simLevel{display:block;width:112px;padding:5px 8px;font-size:17px;margin-top:3px;color:white;background:#23151f;border:1px solid #ac7466}
 #restoreForm{width:38px;padding:4px;font-size:20px}
 @media(max-width:760px){#evoPanel:not([hidden]){flex-wrap:wrap}#forms{flex-basis:100%;grid-template-columns:repeat(2,1fr)}#forms img{width:35px;height:35px}#evoPanel label{display:flex;align-items:center;gap:10px}}
+
+.refine-info{position:relative;display:flow-root}
+#threshold{position:absolute;inset:3px 0 0;display:flex;flex-direction:column;justify-content:safe center;overflow:auto;background:#291e29;border-left:3px solid #ffd17c;border-radius:6px;padding:0 9px;font-size:clamp(11px,1vw,13px);line-height:1.4;color:#fff1de}
+#threshold[hidden]{display:none}
+#threshold:not([hidden])~*{visibility:hidden}
+#threshold strong{color:#ffd17c}
+@media(max-width:959px){#threshold{font-size:12px}}
 </style><canvas id="landscape" aria-hidden="true"></canvas><main><header><b>◓　POKÉIDLE MANAGER</b><small>Simulador de refino</small></header><nav id="evoPanel" hidden aria-label="Simular evolução">
 <div id="forms"></div>
 <label>Nível simulado<input type="number" id="simLevel" inputmode="numeric" required max="100000000"></label>
@@ -163,9 +170,9 @@ body #live>div{grid-template-columns:auto minmax(16px,1fr) 62px 52px}body #live>
 <section><h3><span>⬆</span> Stats-base da espécie <small id="bst"></small></h3>
 <p>O refino aumenta a base. Os IVs são fixos e vão de 1 a 32. ★ indica IV máximo.</p>
 <div class="scroll"><table><thead><tr><th>Atributo</th><th>Base + refino</th><th>Refino atual</th><th>Pontos novos</th><th>Atual → simulado</th><th>Pedras</th><th>Próximo +1<br>Stat / nota</th><th>Preço do +1</th></tr></thead><tbody id="body"></tbody></table></div>
-<div id="threshold" role="status" hidden style="margin-top:8px;padding:9px 12px;border-left:3px solid #ffd17c;background:#291e29;color:#fff1de;font-size:13px;line-height:1.5;border-radius:6px"></div>
+<div class="refine-info"><div id="threshold" role="status" hidden></div>
 <p id="hint"></p>
-<footer>O BST original é fixo. SPD não aceita refino. Cada atributo tem seu próprio custo de 500 × N³ pedras até o grau N.</footer></section>
+<footer>O BST original é fixo. SPD não aceita refino. Cada atributo tem seu próprio custo de 500 × N³ pedras até o grau N.</footer></div></section>
 </div>
 <footer>Simulação local • Nenhuma pedra é gasta. A qualidade arredondada pode alterar os resultados.　<a href="https://pokeidle.io/shared/refino-stats.mjs">Refino</a> · <a href="https://pokeidle.io/shared/nota-pokemon.mjs">Nota</a></footer>
 </main><script>
@@ -660,8 +667,7 @@ function update(){
  const sim=compute(extra),floor=Number.isFinite(p.note)?p.note:initial.score
  const grade=r=>Math.max(floor,r.score)
  const box=$('threshold'),target=grade(sim)
- // Preserve the measured space so fit() keeps the same zoom while editing.
- box.style.visibility='hidden'
+ box.hidden=true
  if(!p.legendary&&target<10){
    const raw=compute(extra,[]).score
    if(raw<target){
@@ -675,9 +681,12 @@ function update(){
        const n=pointsToRise(k,target)
        return labels[i]+(n===null?' —':' +'+nums(n))
      }).join('  ·  ')
-     box.replaceChildren(title,line,'Os atributos já aumentam. Para a nota subir, adicione os pontos indicados em apenas um dos atributos abaixo.',document.createElement('br'),points)
+     const summary=document.createElement('div'),options=document.createElement('div')
+     summary.append(title,' · ',line.textContent)
+     options.append('Para subir a nota, escolha um atributo: ',points)
+     box.replaceChildren(summary,options)
      box.hidden=false
-     box.style.visibility='visible'
+
    }
  }
  let cost=0,count=0
