@@ -110,6 +110,21 @@ body #live>div{grid-template-columns:auto minmax(16px,1fr) 62px 52px}body #live>
 #body td input{margin-inline:4px;font-size:12px;font-variant-numeric:tabular-nums}
 #body td button{display:inline-grid;place-items:center;transform:none}
 #body td:has(input){white-space:nowrap}
+#board{font-variant-numeric:tabular-nums}
+#body .comparison{display:inline-grid;grid-template-columns:1fr auto 1fr;gap:4px;width:100%;align-items:center}
+.comparison span{text-align:right}
+.comparison b{text-align:left}
+@media(min-width:821px){
+ .scroll table{table-layout:fixed;min-width:850px}
+ th:first-child{width:9%}
+ th:nth-child(2),th:nth-child(3){width:12%}
+ th:nth-child(4){width:20%}
+ th:nth-child(5){width:15%}
+ th:nth-child(6),th:nth-child(8){width:11%}
+ th:nth-child(7){width:10%}
+ #board section:last-child{min-width:0}
+ #body td:nth-child(6),#body td:nth-child(8){overflow:auto}
+}
 </style><canvas id="landscape" aria-hidden="true"></canvas><main><header><b>◓　POKÉIDLE MANAGER</b><small>Simulador de refino</small></header>
 <section id="entry">
 <div class="line"><div><h1>Simulador de refino</h1><p>Copie a ficha para ChatGPT no jogo e cole o texto completo abaixo.</p></div><img id="intro" alt="Charizard"></div>
@@ -567,7 +582,7 @@ function update(){
    const spent=500*(b**3-a**3)
    cost+=spent;count+=n
    const from=initial.stats[k],to=sim.stats[k]
-   row.cells[4].innerHTML=nums(from)+' → <b>'+nums(to)+'</b><small><em>+'+nums(to-from)+'</em></small>'
+   row.cells[4].innerHTML='<span class="comparison"><span>'+nums(from)+'</span>→<b>'+nums(to)+'</b></span><small><em>+'+nums(to-from)+'</em></small>'
    if(i===5)return
    const next=compute({...extra,[k]:n+1})
    const input=row.querySelector('input')
