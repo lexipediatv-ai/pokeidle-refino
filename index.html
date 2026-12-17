@@ -133,6 +133,7 @@ body #live>div{grid-template-columns:auto minmax(16px,1fr) 62px 52px}body #live>
 <section><h3><span>⬆</span> Stats-base da espécie <small id="bst"></small></h3>
 <p>O refino aumenta a base. Os IVs são fixos e vão de 1 a 32. ★ indica IV máximo.</p>
 <div class="scroll"><table><thead><tr><th>Atributo</th><th>Base + refino</th><th>Refino atual</th><th>Pontos novos</th><th>Atual → simulado</th><th>Pedras</th><th>Próximo +1<br>Stat / nota</th><th>Preço do +1</th></tr></thead><tbody id="body"></tbody></table></div>
+<div id="threshold" role="status" hidden style="margin-top:8px;padding:9px 12px;border-left:3px solid #ffd17c;background:#291e29;color:#fff1de;font-size:13px;line-height:1.5;border-radius:6px"></div>
 <p id="hint"></p>
 <footer>O BST original é fixo. SPD não aceita refino. Cada atributo tem seu próprio custo de 500 × N³ pedras até o grau N.</footer></section>
 </div>
@@ -510,18 +511,55 @@ function parse(raw){
  return {name,number,match,types,lineage,level,potencia,quality,shiny:['sim','si','yes'].includes(sh),legendary,note,bases,ivs,current,shown}
 }
 let p,extra,initial
-function compute(add){
+function compute(add,lineage=p.lineage){
  const bases={},stats={}
  for(const k of STAT_KEYS){
    bases[k]=p.bases[k]+p.current[k]+add[k]
    stats[k]=Math.round((bases[k]+2*p.ivs[k])*(p.level/100)*(Math.pow(p.quality,EXPO_QUALIDADE[k])*multDeNascenca(p.potencia,p.shiny,p.legendary)))
  }
- const score=p.legendary?null:notaPokemon({ivs:p.ivs,iv:Object.values(p.ivs).reduce((a,b)=>a+b),qualidade:p.quality,potencia:p.potencia,shiny:p.shiny,bases,basesLimites:p.bases,basesAncestrais:p.lineage}).nota
+ const score=p.legendary?null:notaPokemon({ivs:p.ivs,iv:Object.values(p.ivs).reduce((a,b)=>a+b),qualidade:p.quality,potencia:p.potencia,shiny:p.shiny,bases,basesLimites:p.bases,basesAncestrais:lineage}).nota
  return {stats,score}
+}
+function pointsToRise(k,target){
+ const limit=9999-p.current[k]-extra[k]
+ if(!limit)return null
+ const rises=n=>compute({...extra,[k]:extra[k]+n}).score>target
+ let lo=0,hi=1
+ while(!rises(hi)){
+   if(hi===limit)return null
+   lo=hi
+   hi=Math.min(limit,hi*2)
+ }
+ while(hi-lo>1){
+   const mid=Math.floor((lo+hi)/2)
+   if(rises(mid))hi=mid
+   else lo=mid
+ }
+ return hi
 }
 function update(){
  const sim=compute(extra),floor=Number.isFinite(p.note)?p.note:initial.score
  const grade=r=>Math.max(floor,r.score)
+ const box=$('threshold'),target=grade(sim)
+ box.hidden=true
+ box.replaceChildren()
+ if(!p.legendary&&target<10){
+   const raw=compute(extra,[]).score
+   if(raw<target){
+     const title=document.createElement('strong')
+     title.style.color='#ffd17c'
+     title.textContent=sim.score>raw?'Nota protegida pela evolução':'Nota mínima da ficha'
+     const line=document.createElement('div')
+     line.textContent='Sem o piso: '+dec(raw)+' · Nota exibida: '+dec(target)+' · Diferença: '+dec(target-raw)
+     const points=document.createElement('strong')
+     points.textContent=STAT_KEYS.slice(0,5).map((k,i)=>{
+       const n=pointsToRise(k,target)
+       return labels[i]+(n===null?' —':' +'+nums(n))
+     }).join('  ·  ')
+     box.append(title,line,'Os atributos já aumentam. Para a nota subir, adicione os pontos indicados em apenas um dos atributos abaixo.',document.createElement('br'),points)
+     box.hidden=false
+   }
+ }
  let cost=0,count=0
  STAT_KEYS.forEach((k,i)=>{
    const row=$('body').rows[i],a=p.current[k],n=extra[k],b=a+n
