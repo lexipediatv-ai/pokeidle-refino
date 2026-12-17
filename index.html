@@ -541,8 +541,8 @@ function update(){
  const sim=compute(extra),floor=Number.isFinite(p.note)?p.note:initial.score
  const grade=r=>Math.max(floor,r.score)
  const box=$('threshold'),target=grade(sim)
- box.hidden=true
- box.replaceChildren()
+ // Preserve the measured space so fit() keeps the same zoom while editing.
+ box.style.visibility='hidden'
  if(!p.legendary&&target<10){
    const raw=compute(extra,[]).score
    if(raw<target){
@@ -556,8 +556,9 @@ function update(){
        const n=pointsToRise(k,target)
        return labels[i]+(n===null?' —':' +'+nums(n))
      }).join('  ·  ')
-     box.append(title,line,'Os atributos já aumentam. Para a nota subir, adicione os pontos indicados em apenas um dos atributos abaixo.',document.createElement('br'),points)
+     box.replaceChildren(title,line,'Os atributos já aumentam. Para a nota subir, adicione os pontos indicados em apenas um dos atributos abaixo.',document.createElement('br'),points)
      box.hidden=false
+     box.style.visibility='visible'
    }
  }
  let cost=0,count=0
@@ -589,6 +590,8 @@ function init(){
  p=parse($('raw').value)
  extra=Object.fromEntries(STAT_KEYS.map(k=>[k,0]))
  initial=compute(extra)
+ $('threshold').hidden=true
+ $('threshold').replaceChildren()
  $('name').textContent=(p.shiny?'✦ ':'')+p.name
  $('meta').textContent='Nv. '+nums(p.level)+'　·　P'+p.potencia+'　·　Qualidade '+dec(p.quality)+(p.shiny?'　·　Shiny':'')
  profile()
