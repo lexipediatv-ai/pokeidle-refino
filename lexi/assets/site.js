@@ -69,7 +69,19 @@ function sky(){
 sky();window.addEventListener('resize',sky)
 
 const tutorial=q('.lesson video'),chapters=[...document.querySelectorAll('#chapters button')]
-for(const btn of chapters)btn.onclick=()=>{
+let localVideo
+if(location.protocol==='https:'){
+ localVideo=fetch(tutorial.src).then(r=>{if(!r.ok)throw Error();return r.blob()}).then(blob=>{
+  if(!tutorial.paused||tutorial.currentTime>0)return
+  return new Promise(resolve=>{
+   tutorial.addEventListener('loadedmetadata',resolve,{once:true})
+   tutorial.addEventListener('error',resolve,{once:true})
+   tutorial.src=URL.createObjectURL(blob)
+  })
+ }).catch(()=>{})
+}
+for(const btn of chapters)btn.onclick=async()=>{
+ await localVideo
  tutorial.currentTime=Number(btn.dataset.time)
  tutorial.play().catch(()=>{})
  const rect=tutorial.getBoundingClientRect()
