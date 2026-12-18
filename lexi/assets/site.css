@@ -12,3 +12,12 @@ section.wrap{padding:68px 0;border-bottom:1px solid #37304c}h2{font-size:clamp(3
 html{scroll-padding-top:87px}
 body>header{position:sticky;top:0;z-index:10}
 @media(max-width:760px){html{scroll-padding-top:77px}}
+
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 315px;align-items:center;gap:24px;padding:18px;background:#1c1934;border:1px solid #44385c;border-radius:16px;margin:26px 0}
+.lesson video{width:100%;aspect-ratio:16/9;border-radius:9px;background:#141126}
+.lesson h3{margin:0 0 4px}.lesson p,.lesson a{font-size:14px}
+#chapters{margin:14px 0;display:grid;gap:3px}#chapters button{text-align:left;padding:6px 9px;font-size:15px;font-weight:750;border-radius:6px}
+#chapters span{color:#ffce77;margin-right:12px;font-variant-numeric:tabular-nums}
+#chapters button:hover,#chapters button[aria-current=true]{background:#463354;color:white}
+@media(max-width:990px){.lesson{display:block;padding:12px}.lesson h3{margin-top:10px}#chapters{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){#chapters{grid-template-columns:1fr}.lesson video{scroll-margin-top:12px}}

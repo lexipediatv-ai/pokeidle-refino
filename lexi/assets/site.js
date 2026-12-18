@@ -67,3 +67,15 @@ function sky(){
  }}
 }
 sky();window.addEventListener('resize',sky)
+
+const tutorial=q('.lesson video'),chapters=[...document.querySelectorAll('#chapters button')]
+for(const btn of chapters)btn.onclick=()=>{
+ tutorial.currentTime=Number(btn.dataset.time)
+ tutorial.play().catch(()=>{})
+ const rect=tutorial.getBoundingClientRect()
+ if(rect.top<80||rect.bottom>innerHeight)tutorial.scrollIntoView({block:'center'})
+}
+tutorial.ontimeupdate=()=>{
+ const active=chapters.filter(b=>Number(b.dataset.time)<=tutorial.currentTime).pop()
+ for(const b of chapters)b.setAttribute('aria-current',String(b===active))
+}
