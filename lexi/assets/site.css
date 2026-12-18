@@ -21,3 +21,6 @@ body>header{position:sticky;top:0;z-index:10}
 #chapters button:hover,#chapters button[aria-current=true]{background:#463354;color:white}
 @media(max-width:990px){.lesson{display:block;padding:12px}.lesson h3{margin-top:10px}#chapters{grid-template-columns:1fr 1fr}}
 @media(max-width:580px){#chapters{grid-template-columns:1fr}.lesson video{scroll-margin-top:12px}}
+.shortcuts{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin-top:-10px}
+.shortcuts .copy{gap:20px;background:#1c1934;padding:9px 14px}
+.shortcuts .copy:hover{background:#302544}
