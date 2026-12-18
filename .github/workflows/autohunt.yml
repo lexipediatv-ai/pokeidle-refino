@@ -20,6 +20,7 @@ jobs:
       - name: Preparar download
         run: |
           mkdir public
+          cp -R lexi/assets public/assets
           sed 's/lexi-xp\.zip/auto-hunt.zip/g' lexi/index.html > public/index.html
           install -m 644 lexi/lexi-xp.zip public/auto-hunt.zip
           unzip -t public/auto-hunt.zip

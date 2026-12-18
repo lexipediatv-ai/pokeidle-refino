@@ -1,19 +1,53 @@
 <!doctype html>
-<html lang="pt-BR">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auto Hunt · Extensão para PokeIdle</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 60% 10%,#58344c,#211724 65%);color:#fff6e9;font:16px/1.55 system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px 14px}main{width:min(600px,100%);background:#b9684e;border:3px solid #501626;box-shadow:inset 0 2px #ffda98,0 4px #f5aa55,0 16px 60px #170c19;border-radius:16px;padding:clamp(15px,4vw,26px)}header{display:flex;align-items:center;justify-content:space-between;font-weight:800}code{color:#ffda88;font-size:14px;overflow-wrap:anywhere}header code{background:#f2bc47;color:#401525;font:bold 18px monospace;border:2px solid #531525;padding:4px 12px;border-radius:6px}h1{font-size:36px;margin:14px 0 0;line-height:1.2;text-shadow:0 2px #782839}p{margin:10px 0 16px}section{padding:16px;background:#361f29;border-radius:9px;border:1px solid #581522}h2{font-size:18px;margin:0}ol{padding-left:22px;margin-bottom:0}li+li{margin-top:9px}li::marker{color:#ffc85d;font-weight:bold}a{display:block;text-align:center;text-decoration:none;background:linear-gradient(#ffdf73,#e4a627);color:#371726;padding:11px;border:2px solid #5f2023;border-radius:8px;font-weight:850;box-shadow:0 2px #812d2e;margin:16px 0}a:hover{filter:brightness(1.1)}small{display:block;margin-top:14px;font-size:13px;color:#f5ceb6}strong{color:#ffe3a1}
-</style>
-<main><header><code>Auto Hunt</code><span>VERSÃO 1.0.3</span></header>
-<h1>Auto Hunt</h1><small>Feito por Lexipedia</small><p>Escolha a hunt de maior XP com o Prey e a tipagem do dia. Reponha e use Pokébolas, poções e revives com o jogo aberto, direto no navegador.</p>
-<a download="auto-hunt.zip" href="./lexi-xp.zip?v=1.0.3">↓ Baixar extensão para Chrome e Edge · ZIP</a>
-<section><h2>Como instalar</h2><ol>
-<li>Extraia o ZIP em uma pasta permanente.</li>
-<li>Abra <code>chrome://extensions</code> ou <code>edge://extensions</code> e ative o <strong>Modo do desenvolvedor</strong>.</li>
-<li>Clique em <strong>Carregar sem compactação</strong> e escolha a pasta que contém <code>manifest.json</code>.</li>
-<li>Recarregue o PokeIdle. Em <strong>Em campo</strong>, clique em <strong>Auto Hunt</strong> e ative as funções desejadas.</li></ol>
-<small><strong>Troca de hunt</strong> · Após 8 tentativas com intervalo de 3 s, o Auto Hunt pede o retorno ao Centro. Se não conseguir sair, desiste do combate. Isso pode custar 10% da XP acumulada no nível atual do treinador.</small><small>As duas opções começam desligadas. Confira a reserva de coins e os limites em Configurar antes de ativar as compras. Evite usar outra automação de hunt ou reposição na mesma conta.</small>
-<small>Estimativas com o motor do PokeIdle Guide usado pelo Manager. Extensão independente, sem vínculo oficial com o jogo.</small></section></main></html>
-
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auto Hunt para PokeIdle · Lexipedia</title>
+<meta name="description" content="Baixe o Auto Hunt e aprenda a configurar hunts de XP, Prey e reposição de itens direto no Chrome ou Edge.">
+<link rel="stylesheet" href="assets/site.css"><script defer src="assets/site.js"></script>
+</head><body>
+<header id="inicio"><div class="wrap bar">
+<a class="brand" href="#inicio"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#ffca59" d="M12 0h8v6h6v6h6v8h-6v6h-6v6h-8v-6H6v-6H0v-8h6V6h6Z"/><path fill="#ff803f" d="M0 16h32v4h-6v6h-6v6h-8v-6H6v-6H0Z"/><path fill="#281939" d="M12 9h8v4h4v7h-4v4h-8v-4H8v-7h4Z"/><path fill="#fff7c2" d="M13 13h6v6h-6Z"/></svg>Lexipedia</a>
+<nav><a href="#instalar">Instalação</a><a href="#usar">Como usar</a><a href="#duvidas">Dúvidas</a></nav>
+<a class="mini" href="./lexi-xp.zip?v=1.0.3" download="auto-hunt.zip">Baixar ZIP ↓</a></div></header>
+<main>
+<div class="scene"><canvas aria-hidden="true" id="sky"></canvas>
+<div class="wrap hero"><div class="intro">
+<div class="kicker"><i></i> EXTENSÃO PARA POKEIDLE</div>
+<h1>Auto <em>Hunt</em></h1>
+<p>Encontre a melhor hunt de XP para o seu Pokémon. A extensão considera o Prey e a tipagem do dia, troca de área e repõe seus itens.</p>
+<a class="primary" download="auto-hunt.zip" href="./lexi-xp.zip?v=1.0.3"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg> Baixar Auto Hunt</a>
+<div class="version">v1.0.3 &nbsp; · &nbsp; Chrome e Edge &nbsp; · &nbsp; Windows</div>
+</div>
+<div class="gallery">
+<button class="shot" aria-label="Ampliar captura do Auto Hunt"><img src="assets/ranking.png" alt="Ranking de hunts por XP com o Auto Hunt ligado"><span>⤢</span></button>
+<div class="switch"><button aria-label="Imagem anterior">‹</button><div><b id="legend" aria-live="polite">Ranking de XP</b><div id="dots"></div></div><button aria-label="Próxima imagem">›</button></div>
+</div></div></div>
+<section class="wrap" id="instalar">
+<div class="kicker">01 &nbsp; / &nbsp; INSTALAÇÃO</div>
+<h2>Do download à primeira hunt</h2>
+<p class="lead">Você só precisa do navegador e do jogo aberto. Funciona sem o Manager.</p>
+<div class="steps">
+<article><b class="badge">1</b><h3>Extraia o arquivo</h3><p>Baixe o ZIP, clique nele com o botão direito e escolha <strong>Extrair Tudo</strong>. Guarde a pasta em um local permanente.</p><a class="textlink" download="auto-hunt.zip" href="./lexi-xp.zip?v=1.0.3">Baixar o ZIP ↓</a></article>
+<article><b class="badge">2</b><h3>Abra as extensões</h3><p>Copie o endereço do seu navegador e cole na barra de endereços.</p>
+<button class="copy"><code>chrome://extensions</code><span>Copiar</span></button><button class="copy"><code>edge://extensions</code><span>Copiar</span></button></article>
+<article><b class="badge">3</b><h3>Carregue a pasta</h3><p>Ative o <strong>Modo do desenvolvedor</strong>. Clique em <strong>Carregar sem compactação</strong> e escolha a pasta que contém <code>manifest.json</code>.</p><a href="#chrome" class="textlink">Ver exemplo abaixo ↓</a></article>
+</div>
+<figure id="chrome"><button class="shot"><img loading="lazy" src="assets/chrome.png" alt="Extensões do Chrome com o Modo do desenvolvedor ativo à direita e Carregar sem compactação à esquerda"><span>⤢</span></button>
+<figcaption>Tela do Chrome no Windows. Depois de carregar a extensão, recarregue a aba do PokeIdle com <kbd>F5</kbd>.</figcaption></figure>
+</section>
+<section class="wrap" id="usar"><div class="kicker">02 &nbsp; / &nbsp; NO JOGO</div><h2>Configure do seu jeito</h2>
+<p class="lead">Clique em <strong>Auto Hunt</strong> no quadro <strong>Em campo</strong>. As duas opções começam desligadas.</p>
+<div class="guide"><div><div id="topics"></div><p class="note">Capturas da extensão no Chrome com dados de uma conta simulada. Toque nas imagens para ampliar.</p></div>
+<button class="shot"><img loading="lazy" id="illustration" src="assets/ranking.png" alt="Painel de XP"><span>⤢</span></button></div>
+<aside><b>Antes de ligar o Auto Hunt</b><p>Se a troca falhar, a extensão tenta até 8 vezes com intervalos de 3 segundos. Depois pede o retorno ao Centro Pokémon. Se a conta continuar na mesma hunt, ela desiste do combate. Isso pode custar <strong>10% da XP acumulada no nível atual do treinador</strong>.</p></aside>
+</section>
+<section class="wrap" id="duvidas"><div class="kicker">03 &nbsp; / &nbsp; AJUDA</div><h2>Dúvidas frequentes</h2>
+<details><summary>Preciso manter o painel aberto?</summary><p>Pode fechar o painel. Mantenha a aba do jogo conectada e o Auto Hunt ligado. Abas suspensas pelo navegador podem atrasar as verificações.</p></details>
+<details><summary>Por que só aparece Kanto?</summary><p>O ranking mostra as regiões com hunts liberadas e consideradas seguras. No catálogo desta versão, Outland começa no nível 150 do treinador e Johto no 200.</p></details>
+<details><summary>A extensão gasta gemas ou troca meu Prey?</summary><p>Não. Ela lê as cartelas ativas e não faz novas rolagens. A reposição usa apenas coins. Confira o valor da reserva antes de ativar as compras.</p></details>
+<details><summary>Como atualizo uma versão instalada pelo ZIP?</summary><p>Baixe a versão nova, extraia os arquivos na mesma pasta e substitua os anteriores. Na página de extensões, clique no ícone de recarregar do Auto Hunt. Volte ao jogo e pressione F5.</p></details>
+<details><summary>O botão não apareceu. O que faço?</summary><p>Confira se a extensão está ativa e se você abriu o jogo em <strong>pokeidle.io</strong>. Entre na conta, selecione um Pokémon e recarregue a aba. Evite duas automações de hunt ou compras na mesma conta.</p></details>
+</section></main>
+<footer><div class="wrap"><b>Auto Hunt · Feito por Lexipedia</b><span>Projeto independente · Simulação com o motor do PokeIdle Guide</span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+<dialog><button aria-label="Fechar imagem">×</button><img alt=""></dialog>
+</body></html>
