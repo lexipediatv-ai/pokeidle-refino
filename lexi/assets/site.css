@@ -7,3 +7,8 @@ section.wrap{padding:68px 0;border-bottom:1px solid #37304c}h2{font-size:clamp(3
 @media(max-width:950px){.steps{grid-template-columns:1fr}article{padding:20px}.guide{grid-template-columns:44% 53%}.intro p{font-size:17px}.hero{min-height:0}.intro{padding-bottom:0}nav{gap:16px}.gallery .shot{aspect-ratio:1.05}}
 @media(max-width:760px){nav{display:none}.bar{height:64px}.brand{font-size:20px}.mini{padding:7px 12px;font-size:14px}.hero,.guide{display:block}.hero{padding:45px 0 24px}.intro{text-align:center}.intro p,.primary{margin-inline:auto}.kicker{font-size:11px}.intro .kicker{justify-content:center}h1{font-size:clamp(25px,9.5vw,48px);margin:17px 0}.gallery{width:min(100%,510px);margin:28px auto 0}.scene:after{background:linear-gradient(#15102f66,#15102f90 28%,transparent 63%,#121126)}section.wrap{padding:46px 0}.guide .shot{margin-top:22px}.shot span{opacity:1;font-size:17px}dialog img{max-width:none;width:800px}dialog button{position:fixed;top:8px;right:10px}.lead{font-size:16px}.switch{margin-top:5px}footer .wrap{flex-direction:column;text-align:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Mantém os destinos dos atalhos visíveis sob o cabeçalho. */
+html{scroll-padding-top:87px}
+body>header{position:sticky;top:0;z-index:10}
+@media(max-width:760px){html{scroll-padding-top:77px}}
