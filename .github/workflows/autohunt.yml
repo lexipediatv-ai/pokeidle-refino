@@ -1,0 +1,44 @@
+name: Auto Hunt Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: autohunt-production
+  cancel-in-progress: false
+jobs:
+  publish-autohunt:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar download
+        run: |
+          mkdir public
+          sed 's/lexi-xp\.zip/auto-hunt.zip/g' lexi/index.html > public/index.html
+          install -m 644 lexi/lexi-xp.zip public/auto-hunt.zip
+          unzip -t public/auto-hunt.zip
+          printf '/auto-hunt.zip\n  Content-Disposition: attachment; filename="auto-hunt.zip"\n  Cache-Control: no-cache\n' > public/_headers
+      - name: Preparar projeto Auto Hunt
+        env:
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/pages/projects"
+          auth="Authorization: Bearer $TOKEN"
+          status=$(curl -sS -o project.json -w '%{http_code}' -H "$auth" "$api/lexipedia-autohunt")
+          if [[ "$status" == 404 ]]; then
+            curl -fsS -H "$auth" -H 'Content-Type: application/json' -d '{"name":"lexipedia-autohunt","production_branch":"main"}' "$api" > project.json
+          fi
+          jq -e '.success and .result.subdomain == "lexipedia-autohunt.pages.dev"' project.json
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=lexipedia-autohunt --branch=main
+
