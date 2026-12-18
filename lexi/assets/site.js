@@ -1,7 +1,7 @@
 const slides=[
 ['ranking','Ranking de XP','Escolha a hunt de XP','Ative Auto Hunt · XP. A cada 30 segundos, a extensão compara as hunts liberadas. Ela procura o maior XP/h entre as que rendem pelo menos 100 abates por hora e tiram menos de 20% do HP por golpe.'],
 ['outland','Hunts de Outland','Compare as regiões','Escolha uma região para filtrar a tabela. A cor dourada destaca os bônus de Prey. O filtro muda apenas a visualização. A escolha automática continua comparando as regiões disponíveis.'],
-['config','Configuração de itens','Defina a reserva de coins','Abra Configurar. Em “Abaixo de”, indique quando comprar. Em “Repor até”, escolha a quantidade final. Por exemplo, com 480 bolas e limites de 500 e 1.000, a extensão tenta comprar 520, respeitando a reserva. Salve e ligue Compra e uso.']
+['config','Configuração de itens','Defina a reserva de coins','Abra Configurar. Em “Abaixo de”, indique quando comprar. Em “Repor até”, escolha a quantidade final. Por exemplo, com 80 bolas e limites de 100 e 1.000, a extensão tenta comprar 920, respeitando a reserva. Salve e ligue Compra e uso.']
 ]
 const q=s=>document.querySelector(s)
 let at=0
