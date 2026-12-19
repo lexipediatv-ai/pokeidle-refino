@@ -18,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Preparar site
-        run: install -D -m 644 index.html public/index.html
+        run: install -D -m 644 index.html public/index.html && cp -R rmt public/rmt
       - uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -41,3 +41,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy public --project-name=lexipedia-idle --branch=main
+
