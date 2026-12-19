@@ -14,7 +14,7 @@ if(new URLSearchParams(location.search).has('depositos')){
  $('#info').innerHTML='<h2>Depósitos públicos</h2><p>Informe o nick completo ou deixe o campo vazio para ver todos os jogadores. Os totais consideram todo o período selecionado. Cada linha mostra uma operação.</p><p>A consulta usa o histórico público do MafiaPoke, verificado a cada hora. O primeiro e o último registro indicam a cobertura disponível. Os filtros de dias contam a partir de agora.</p><p>Os valores são expressos em USDT. Não representam vendas, saques ou o saldo da conta.</p><button class="primary" onclick="this.parentElement.close()">Entendi</button>'
  window.onresize=null
  let result,who=new URLSearchParams(location.search).get('nick')||'',range=0,version=0
- const usd=v=>(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:6})
+ const usd=v=>(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})
  const summary=()=>[['Depositado · USDT',usd(result.usd),'Valor registrado','↗'],['Gemas creditadas',fmt(result.gems),'Total do período','✦'],['Depósitos',fmt(result.total),fmt(result.players)+(result.players===1?' jogador':' jogadores'),'#']]
  async function loadDep(nick=who,page=0,paging=false){
   const request=++version
