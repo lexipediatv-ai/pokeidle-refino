@@ -52,7 +52,7 @@ function historyRows(){
 }
 function table(){
  $('#count').textContent=fmt(rows.length);$('#value').textContent='Valor · '+money()
- $('tbody').innerHTML=(rows.slice(page*10,page*10+10)).map(r=>'<tr><td>'+date(r[0])+'</td><td><span class="tag '+(buying(r)?'':'sell')+'">'+label(r)+'</span></td><td><b>'+esc(r[6])+'</b><div class="muted">'+esc(details(r))+'</div></td><td><button class="player">'+esc(other(r))+'</button></td><td>'+fmt(r[3])+'</td></tr>').join('')||'<tr><td colspan="5">Nenhuma transação neste filtro.</td></tr>'
+ $('tbody').innerHTML=(rows.slice(page*10,page*10+10)).map(r=>'<tr><td>'+date(r[0])+'</td><td><span class="tag '+(buying(r)?'':'sell')+'">'+label(r)+'</span></td><td><b>'+esc(r[6])+'</b><div class="muted">'+esc(details(r))+'</div>'+saleIds(r)+'</td><td><button class="player">'+esc(other(r))+'</button></td><td>'+fmt(r[3])+'</td></tr>').join('')||'<tr><td colspan="5">Nenhuma transação neste filtro.</td></tr>'
  $('#pager').innerHTML='<span>Página '+(rows.length?page+1:0)+' de '+pages()+'</span><div><button id="prev" '+(page?'':'disabled')+'>Anterior</button><button id="next" '+(page+1>=pages()?'disabled':'')+'>Próxima</button></div>'
  function move(delta){
   const wrap=$('.history .wrap')
@@ -66,3 +66,34 @@ for(const b of document.querySelectorAll('[data-c],[data-d]'))b.onclick=()=>{if(
 $('#historyKind').onchange=e=>{$('#kind').value=e.target.value;render()};$('#kind').onchange=render;for(const s of ['#side','#sort','#limit','#term'])$(s).oninput=historyRows
 window.onresize=()=>{if(data)graph()}
 if(!new URLSearchParams(location.search).has('depositos'))lookup(new URLSearchParams(location.search).get('nick')||'Lexipedia')
+
+function saleIds(row){
+ const field=(label,id,title)=>{
+  if(!Number.isSafeInteger(id)||id<=0)return '<span>'+label+' indisponível</span>'
+  return '<button type="button" class="sale-id" data-copy="'+id+'" aria-label="Copiar '+title+' '+id+'" title="Copiar '+title+'">'+label+' <strong>'+id+'</strong><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg></button>'
+ }
+ return '<div class="sale-ids">'+(row[1]==='pokemon'?field('ID Pokémon',row[12],'ID do Pokémon'):'')+field('ID RMT',row[13],'ID da transação no histórico RMT')+'</div>'
+}
+const copyNotice=document.createElement('div')
+copyNotice.className='copy-notice'
+copyNotice.setAttribute('role','status')
+document.body.append(copyNotice)
+let hideNotice
+$('tbody').addEventListener('click',async e=>{
+ const button=e.target.closest('.sale-id')
+ if(!button)return
+ const id=button.dataset.copy
+ try{
+  await navigator.clipboard.writeText(id)
+  copyNotice.textContent='ID '+id+' copiado'
+ }catch{
+  const range=document.createRange()
+  range.selectNodeContents(button.querySelector('strong'))
+  const selection=window.getSelection()
+  selection.removeAllRanges()
+  selection.addRange(range)
+  copyNotice.textContent='Copie o número selecionado'
+ }
+ clearTimeout(hideNotice)
+ hideNotice=setTimeout(()=>copyNotice.textContent='',2000)
+})
