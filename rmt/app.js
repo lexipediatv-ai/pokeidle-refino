@@ -11,7 +11,7 @@ async function lookup(n){
  $('#report').hidden=false;$('#status').textContent='';$('#term').value='';for(let s of ['#side','#kind','#sort','#limit'])$(s).selectedIndex=0
  if(!data.rows.some(r=>r[2]===cur))cur=data.rows[0][2]
  if(days&&!data.rows.some(r=>r[2]===cur&&r[0]>=Date.now()-days*864e5))days=0
- render();window.scrollTo(0,0)
+ render();if(id>1)$('#report').scrollIntoView({behavior:'smooth'})
  }catch(e){if(id===seq)$('#status').textContent=e.message}
 }
 $('form').onsubmit=e=>{e.preventDefault();lookup(input.value.trim())}
@@ -33,9 +33,9 @@ function render(){
 }
 function graph(){
  let w=Math.max(250,$('#graph').clientWidth),max=Math.max(1,...bars.flatMap(b=>b.slice(0,2))),step=(w-52)/bars.length,bw=Math.min(17,step*.36)
- let svg='<svg role="img" aria-label="Compras e vendas por intervalo" viewBox="0 0 '+w+' 210" preserveAspectRatio="none" font-family="Nunito" font-size="11" fill="#697490">'
- for(let i=0;i<5;i++){let y=15+i*41;svg+='<path d="M48 '+y+'H'+w+'" stroke="#e6e9f3" stroke-dasharray="4 3"/><text x="42" text-anchor="end" y="'+(y+4)+'">'+Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(max*(4-i)/4)+'</text>'}
- bars.forEach(([a,b,t],i)=>{let x=50+(i+.5)*step;svg+='<g><title>'+t+' · Compras '+fmt(a)+' · Vendas '+fmt(b)+'</title>';[a,b].forEach((v,j)=>{let h=v?Math.max(2,v/max*164):0;svg+='<rect x="'+(x+(j?1:-bw-1))+'" y="'+(179-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+(j?'#21b99a':'#876bea')+'"/>'});if(step>42||i%2===0)svg+='<text x="'+x+'" y="200" text-anchor="middle">'+t+'</text>';svg+='</g>'})
+ let svg='<svg role="img" aria-label="Compras e vendas por intervalo" viewBox="0 0 '+w+' 210" preserveAspectRatio="none" font-family="Nunito" font-size="11" fill="#bdb9d4">'
+ for(let i=0;i<5;i++){let y=15+i*41;svg+='<path d="M48 '+y+'H'+w+'" stroke="#44415f" stroke-dasharray="4 3"/><text x="42" text-anchor="end" y="'+(y+4)+'">'+Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(max*(4-i)/4)+'</text>'}
+ bars.forEach(([a,b,t],i)=>{let x=50+(i+.5)*step;svg+='<g><title>'+t+' · Compras '+fmt(a)+' · Vendas '+fmt(b)+'</title>';[a,b].forEach((v,j)=>{let h=v?Math.max(2,v/max*164):0;svg+='<rect x="'+(x+(j?1:-bw-1))+'" y="'+(179-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+(j?'#60e2c2':'#aa89ff')+'"/>'});if(step>42||i%2===0)svg+='<text x="'+x+'" y="200" text-anchor="middle">'+t+'</text>';svg+='</g>'})
  $('#graph').innerHTML=svg+'</svg>'
 }
 function historyRows(){
