@@ -72,7 +72,8 @@ function saleIds(row){
   if(!Number.isSafeInteger(id)||id<=0)return '<span>'+label+' indisponível</span>'
   return '<button type="button" class="sale-id" data-copy="'+id+'" aria-label="Copiar '+title+' '+id+'" title="Copiar '+title+'">'+label+' <strong>'+id+'</strong><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2"/><path d="M3 11H2V2h9v1"/></svg></button>'
  }
- return '<div class="sale-ids">'+(row[1]==='pokemon'?field('ID Pokémon',row[12],'ID do Pokémon'):'')+field('ID RMT',row[13],'ID da transação no histórico RMT')+'</div>'
+ if(row[1]!=='pokemon')return ''
+ return '<div class="sale-ids">'+field('ID Pokémon',row[12],'ID do Pokémon')+'</div>'
 }
 const copyNotice=document.createElement('div')
 copyNotice.className='copy-notice'
