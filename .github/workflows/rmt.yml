@@ -1,0 +1,40 @@
+name: RMT Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: rmt-production
+  cancel-in-progress: false
+jobs:
+  publish-rmt:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar página de consultas
+        run: cp -R rmt public
+      - name: Preparar projeto RMT
+        env:
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/pages/projects"
+          auth="Authorization: Bearer $TOKEN"
+          status=$(curl -sS -o project.json -w '%{http_code}' -H "$auth" "$api/lexipedia-rmt")
+          if [[ "$status" == 404 ]]; then
+            curl -fsS -H "$auth" -H 'Content-Type: application/json' -d '{"name":"lexipedia-rmt","production_branch":"main"}' "$api" > project.json
+          fi
+          jq -e '.success and .result.subdomain == "lexipedia-rmt.pages.dev"' project.json
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy public --project-name=lexipedia-rmt --branch=main
+
+
