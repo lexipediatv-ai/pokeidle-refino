@@ -71,3 +71,11 @@ article,.history,#status:not(:empty),dialog{background:var(--panel);border:1px s
 #pager button{padding:9px}#pager{gap:4px}#pager div{gap:5px}}
 @media screen and (max-width:360px){.title .tools button{padding:9px;font-size:13px}.intro small{letter-spacing:.5px}#totals strong{letter-spacing:0}#pager{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.tabs{display:flex;gap:24px;border-bottom:1px solid #393552;margin-bottom:22px}
+.tabs a{color:#c4bfe0;font-weight:900;text-decoration:none;padding:5px 4px 12px}
+body:not(.deposits) .tabs a:first-child,.deposits .tabs a:last-child{color:#ffcf73;border-bottom:3px solid}
+#depRows{margin:18px 0}.depRow{display:grid;grid-template-columns:1fr 1.4fr .85fr 1fr;align-items:center;gap:12px;border-top:1px solid #383553;padding:15px 8px}
+.depRow time{color:#c4bfdd;font-size:14px}.depRow button{text-align:left;overflow-wrap:anywhere;font-size:16px}.depRow b,.depRow span{text-align:right}.depRow b{color:#ffcf73}.deposits #totals strong{font-size:clamp(19px,2vw,28px);overflow-wrap:anywhere}.deposits #pager,.deposits #pager div{flex-wrap:wrap}.deposits .intro h1{font-size:clamp(18px,2.65vw,36px)}
+@media(max-width:700px){.depRow{grid-template-columns:minmax(0,1fr) auto;gap:5px;padding:12px 0}.depRow button{grid-area:1/1}.depRow b{grid-area:1/2}.depRow time,.depRow span{font-size:12px}.deposits #pager button{font-size:12px;padding:8px}.deposits .intro h1{font-size:4vw}.deposits #totals article:first-child{grid-column:1/-1}.deposits #totals article:last-child{grid-column:auto}}
+@media print{.tabs{display:none}.depRow time,.depRow b{color:#282340}}

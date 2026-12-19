@@ -7,7 +7,7 @@ async function lookup(n){
  let r=await fetch('https://lexirmt.163-176-229-134.sslip.io/api/player?nick='+encodeURIComponent(n));if(!r.ok)throw Error(r.status===429?'Muitas consultas. Tente em um minuto.':r.status===400?'Confira o nick completo.':'Consulta indisponível. Tente novamente.')
  const result=await r.json();if(id!==seq)return
  if(!result.rows.length)throw Error('Nenhuma negociação encontrada para esse nick. Confira a grafia.')
- data=result;$('#nick').textContent=n;$('#stamp').textContent='Última transação da base em '+date(data.at)+' · Brasília'
+ data=result;$("#depositLink").href="./?depositos&nick="+encodeURIComponent(n);$('#nick').textContent=n;$('#stamp').textContent='Última transação da base em '+date(data.at)+' · Brasília'
  $('#report').hidden=false;$('#status').textContent='';$('#term').value='';for(let s of ['#side','#kind','#sort','#limit'])$(s).selectedIndex=0
  if(!data.rows.some(r=>r[2]===cur))cur=data.rows[0][2]
  if(days&&!data.rows.some(r=>r[2]===cur&&r[0]>=Date.now()-days*864e5))days=0
@@ -58,7 +58,7 @@ for(const b of document.querySelectorAll('[data-c],[data-d]'))b.onclick=()=>{if(
 $('#kind').onchange=render;for(const s of ['#side','#sort','#limit','#term'])$(s).oninput=historyRows
 window.onresize=()=>{if(data)graph()};window.onbeforeprint=()=>{if(data)table(true)};window.onafterprint=()=>{if(data)table()};$('#print').onclick=()=>window.print()
 $('#export').onclick=()=>{$('#summary').textContent=fmt(rows.length)+' transações em '+pages()+' página(s). Os totais representam o período inteiro na categoria selecionada.';$('#progress').textContent='';$('#all').hidden=pages()<2;$('#download').showModal()}
-lookup('Lexipedia')
+if(!new URLSearchParams(location.search).has('depositos'))lookup(new URLSearchParams(location.search).get('nick')||'Lexipedia')
 async function imageFor(p){
  await document.fonts.ready
  let list=rows.slice(p*10,p*10+10),c=document.createElement('canvas');c.width=1320;c.height=690+list.length*86
@@ -104,3 +104,4 @@ async function download(all){
  finally{buttons.forEach(b=>b.disabled=false);$('#download').oncancel=null}
 }
 $('#one').onclick=()=>download(false);$('#all').onclick=()=>download(true)
+
