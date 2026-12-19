@@ -83,3 +83,5 @@ body:not(.deposits) .tabs a:first-child,.deposits .tabs a:last-child{color:#ffcf
 @media screen{.history{overflow-anchor:none}#pager[aria-busy=true]{cursor:progress}}@media print{.history .wrap,#depRows{min-height:0!important}}
 @media screen and (min-width:701px){.history tbody tr{height:70px}.history table{table-layout:fixed}.history th:nth-child(3){width:32%}.history td{overflow:hidden;text-overflow:ellipsis}.history td .muted{overflow:hidden;text-overflow:ellipsis}}@media screen and (max-width:700px){.history tbody tr{min-height:135px;grid-template-rows:auto 1fr auto}}
 @media screen and (min-width:701px){.history table{min-width:1000px}}
+
+@media screen{.history .tools{flex:1 1 755px;justify-content:flex-end}.history #term{flex:1 1 140px;max-width:225px}.history select{min-width:86px}}@media screen and (max-width:970px){.history .tools{justify-content:start}.history #term{max-width:none;flex-basis:100%}.history select{flex:auto}}

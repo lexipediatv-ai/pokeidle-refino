@@ -16,10 +16,15 @@ async function lookup(n){
 }
 $('form').onsubmit=e=>{e.preventDefault();lookup(input.value.trim())}
 $('#help').onclick=()=>$('#info').showModal()
+function category(r){
+ if(r[1]==='casa'||(r[1]==='item'&&/\bHouse\s*#\s*\d+/i.test(r[6])))return 'house'
+ if(r[1]==='bicicleta'||(r[1]==='item'&&/\bBicycle\s*#\s*\d+/i.test(r[6])))return 'bike'
+ return r[1]
+}
 function render(){
  for(let b of document.querySelectorAll('[data-c],[data-d]')){let active=b.dataset.c===cur||Number(b.dataset.d)===days;b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)}
  let k=$('#kind').value,end=Date.now(),start=days?end-days*864e5:0
- base=data.rows.filter(r=>r[2]===cur&&r[0]>=start&&(!k||r[1]===k||k==='shiny'&&r[7]))
+ document.getElementById('historyKind').value=k; base=data.rows.filter(r=>r[2]===cur&&r[0]>=start&&(!k||category(r)===k||k==='shiny'&&r[1]==='pokemon'&&r[7]))
  if(!days)start=Math.min(base.at(-1)?.[0]||end-864e5,end-864e5)
  let buy=base.filter(buying),sell=base.filter(r=>!buying(r)),sum=a=>a.reduce((s,r)=>s+r[3],0)
  stats=[['Compras',sum(buy),fmt(buy.length)+' transações','↙'],['Vendas',sum(sell),fmt(sell.length)+' transações','↗'],['Saldo bruto',sum(sell)-sum(buy),'Vendas menos compras','⇄']]
@@ -58,6 +63,6 @@ function table(){
 }
 $('tbody').onclick=e=>{if(e.target.classList.contains('player'))lookup(e.target.textContent)}
 for(const b of document.querySelectorAll('[data-c],[data-d]'))b.onclick=()=>{if(b.dataset.c)cur=b.dataset.c;else days=+b.dataset.d;render()}
-$('#kind').onchange=render;for(const s of ['#side','#sort','#limit','#term'])$(s).oninput=historyRows
+$('#historyKind').onchange=e=>{$('#kind').value=e.target.value;render()};$('#kind').onchange=render;for(const s of ['#side','#sort','#limit','#term'])$(s).oninput=historyRows
 window.onresize=()=>{if(data)graph()}
 if(!new URLSearchParams(location.search).has('depositos'))lookup(new URLSearchParams(location.search).get('nick')||'Lexipedia')
