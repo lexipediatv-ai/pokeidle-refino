@@ -79,3 +79,7 @@ body:not(.deposits) .tabs a:first-child,.deposits .tabs a:last-child{color:#ffcf
 .depRow time{color:#c4bfdd;font-size:14px}.depRow button{text-align:left;overflow-wrap:anywhere;font-size:16px}.depRow b,.depRow span{text-align:right}.depRow b{color:#ffcf73}.deposits #totals strong{font-size:clamp(19px,2vw,28px);overflow-wrap:anywhere}.deposits #pager,.deposits #pager div{flex-wrap:wrap}.deposits .intro h1{font-size:clamp(18px,2.65vw,36px)}
 @media(max-width:700px){.depRow{grid-template-columns:minmax(0,1fr) auto;gap:5px;padding:12px 0}.depRow button{grid-area:1/1}.depRow b{grid-area:1/2}.depRow time,.depRow span{font-size:12px}.deposits #pager button{font-size:12px;padding:8px}.deposits .intro h1{font-size:4vw}.deposits #totals article:first-child{grid-column:1/-1}.deposits #totals article:last-child{grid-column:auto}}
 @media print{.tabs{display:none}.depRow time,.depRow b{color:#282340}}
+
+@media screen{.history{overflow-anchor:none}#pager[aria-busy=true]{cursor:progress}}@media print{.history .wrap,#depRows{min-height:0!important}}
+@media screen and (min-width:701px){.history tbody tr{height:70px}.history table{table-layout:fixed}.history th:nth-child(3){width:32%}.history td{overflow:hidden;text-overflow:ellipsis}.history td .muted{overflow:hidden;text-overflow:ellipsis}}@media screen and (max-width:700px){.history tbody tr{min-height:135px;grid-template-rows:auto 1fr auto}}
+@media screen and (min-width:701px){.history table{min-width:1000px}}

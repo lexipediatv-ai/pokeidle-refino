@@ -43,14 +43,19 @@ function historyRows(){
  rows=base.filter(r=>(!side||(side==='1')===buying(r))&&[r[6],other(r),details(r)].join(' ').toLowerCase().includes(term))
  if(+$('#sort').value)rows.sort(+$('#sort').value===1?order:(a,b)=>order(b,a))
  if(+$('#limit').value)rows=rows.slice(0,+$('#limit').value)
- page=0;table()
+ page=0;$('.history .wrap').style.minHeight='';table()
 }
 function table(all=false){
  $('#count').textContent=fmt(rows.length);$('#value').textContent='Valor · '+money()
  $('#printinfo').textContent=[period(),money(),opt('#kind'),opt('#side'),opt('#sort'),$('#term').value].filter(Boolean).join(' · ')
  $('tbody').innerHTML=(all?rows:rows.slice(page*10,page*10+10)).map(r=>'<tr><td>'+date(r[0])+'</td><td><span class="tag '+(buying(r)?'':'sell')+'">'+label(r)+'</span></td><td><b>'+esc(r[6])+'</b><div class="muted">'+esc(details(r))+'</div></td><td><button class="player">'+esc(other(r))+'</button></td><td>'+fmt(r[3])+'</td></tr>').join('')||'<tr><td colspan="5">Nenhuma transação neste filtro.</td></tr>'
  $('#pager').innerHTML='<span>Página '+(rows.length?page+1:0)+' de '+pages()+'</span><div><button id="prev" '+(page?'':'disabled')+'>Anterior</button><button id="next" '+(page+1>=pages()?'disabled':'')+'>Próxima</button></div>'
- $('#prev').onclick=()=>{page--;table()};$('#next').onclick=()=>{page++;table()}
+ function move(delta){
+  const wrap=$('.history .wrap')
+  wrap.style.minHeight=wrap.offsetHeight+'px'
+  page+=delta;table()
+ }
+ $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1)
  $('#export').disabled=!rows.length
 }
 $('tbody').onclick=e=>{if(e.target.classList.contains('player'))lookup(e.target.textContent)}

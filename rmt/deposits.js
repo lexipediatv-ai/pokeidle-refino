@@ -16,10 +16,18 @@ if(new URLSearchParams(location.search).has('depositos')){
  let result,who=new URLSearchParams(location.search).get('nick')||'',range=0,version=0
  const usd=v=>(v/1e6).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:6})
  const summary=()=>[['Depositado · USDT',usd(result.usd),'Valor registrado','↗'],['Gemas creditadas',fmt(result.gems),'Total do período','✦'],['Depósitos',fmt(result.total),fmt(result.players)+(result.players===1?' jogador':' jogadores'),'#']]
- async function loadDep(nick=who,page=0){
+ async function loadDep(nick=who,page=0,paging=false){
   const request=++version
   input.value=who=nick
-  $('#status').textContent='Consultando depósitos…';$('#report').hidden=true
+  const list=$('#depRows')
+  if(paging){
+   list.style.minHeight=list.offsetHeight+'px'
+   $('#pager').setAttribute('aria-busy','true')
+   $('#pager span').textContent='Consultando…'
+  }else{
+   list.style.minHeight=''
+   $('#status').textContent='Consultando depósitos…';$('#report').hidden=true
+  }
   for(const b of document.querySelectorAll('[data-d]')){b.classList.toggle('on',+b.dataset.d===range);b.setAttribute('aria-pressed',+b.dataset.d===range)}
   try{
    const q=new URLSearchParams({nick,days:range,page,order:$('#order').value})
@@ -38,14 +46,18 @@ if(new URLSearchParams(location.search).has('depositos')){
    const last=Math.ceil(a.total/10)-1
    $('#pager').innerHTML=last<0?'':'<span>Página '+fmt(a.page+1)+' de '+fmt(last+1)+'</span><div>'+[[0,'Primeira'],[a.page-1,'Anterior'],[a.page+1,'Próxima'],[last,'Última']].map(([p,l])=>'<button data-page="'+p+'" '+(p===a.page||p<0||p>last?'disabled':'')+'>'+l+'</button>').join('')+'</div>'
    $('#png').disabled=!a.total
-   if(request>1)$('#report').scrollIntoView({behavior:'smooth'})
-  }catch(e){if(version===request)$('#status').textContent=e.message}
+   $('#pager').removeAttribute('aria-busy')
+  }catch(e){if(version===request){
+    $('#pager').removeAttribute('aria-busy')
+    if(paging)$('#pager span').textContent=e.message
+    else $('#status').textContent=e.message
+   }}
  }
  $('form').onsubmit=e=>{e.preventDefault();loadDep(input.value.trim())}
  $('#reset').onclick=()=>loadDep('')
  $('#order').onchange=()=>loadDep()
  $('#depRows').onclick=e=>{if(e.target.matches('.player'))loadDep(e.target.textContent)}
- $('#pager').onclick=e=>{if(e.target.dataset.page)loadDep(who,+e.target.dataset.page)}
+ $('#pager').onclick=e=>{if(e.target.dataset.page)loadDep(who,+e.target.dataset.page,true)}
  for(const b of document.querySelectorAll('[data-d]'))b.onclick=()=>{range=+b.dataset.d;loadDep()}
  $('#png').onclick=async()=>{
   await document.fonts.ready
