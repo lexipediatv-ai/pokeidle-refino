@@ -1,0 +1,50 @@
+.chapter{scroll-margin-top:85px;padding-top:54px}
+.chapter>p{max-width:850px;font-size:17px}
+.board{display:grid;grid-template-columns:1.16fr 1fr;gap:24px;align-items:start;margin-top:26px}
+.board h3,.powerboard h3{margin:0;font-size:22px}
+.board>div,.powerboard,.duel{background:#201e38;padding:24px;border:1px solid #494164;border-radius:18px;min-width:0}
+.board p,.powerboard p,.duel p{margin:10px 0}
+.band,.prow{display:grid;grid-template-columns:1.3fr 1fr 1fr;align-items:center;gap:5px;width:100%;padding:10px;border-bottom:1px solid #393553;font-size:15px;font-variant-numeric:tabular-nums;text-align:left}
+.band span:last-child{text-align:right}
+.headrow{font-size:12px;text-transform:uppercase;font-weight:900;letter-spacing:.7px;color:#aaa6cb}
+.band[aria-pressed=true],.band:hover{background:#353255;border-radius:8px;box-shadow:inset 3px 0 #84efd8}
+.board>div>small{display:block;margin:12px 0}
+.experiment{position:sticky;top:104px;scroll-margin-top:84px}
+.experiment label,.experiment output{font-size:24px}
+.experiment input+.line{font-size:12px;color:#b5b2d1}
+#effect{margin:26px 0}
+#effect .line{margin-top:16px}
+#effect p{font-size:14px;color:#a3f2d7}
+.meter,.prow div,#duelResults span{height:15px;background:#100f23;position:relative;border-radius:6px;margin-top:6px}
+.meter i,.prow i,#duelResults i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#46adbe,#8bf4ce)}
+.meter:after{content:'';position:absolute;top:-4px;bottom:-4px;left:50%;width:2px;background:white}
+#effect>div:nth-child(5) i{background:linear-gradient(90deg,#8463c5,#d7b4ff)}
+.try{margin-top:12px;color:#ffda90;border:1px solid #786184;border-radius:9px;padding:9px 16px;font-weight:850;background:#30233f}
+.try:hover{border-color:#ffc263}
+article p+p{margin-top:12px}
+.powerboard,.duel{margin-top:24px}
+.prow{grid-template-columns:10% 17% 14% 1fr 54px;font-size:16px;padding:14px 4px}
+.prow.headrow{font-size:12px}
+.prow.headrow span:last-child{grid-column:4/6}
+.prow div{margin:0}.prow strong{text-align:right}
+.prow:nth-child(1){--tone:#d1cdd6}.prow:nth-child(2){--tone:#87dc8f}.prow:nth-child(3){--tone:#70caff}.prow:nth-child(4){--tone:#d699ff}.prow:nth-child(5){--tone:#ffcc73}
+.prow b{color:var(--tone)}.prow i{background:var(--tone)}
+#duelControls{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#duelControls>div{background:#16152c;border-radius:12px;padding:18px;min-width:0}
+#duelControls b{font-size:20px;color:#8bf4ce}
+#duelControls label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:12px}
+#duelControls select{background:#312d4b;color:white;padding:7px 14px;font:inherit;border:1px solid #847ba4;border-radius:8px}
+#duelControls>div+div :is(b,output){color:#ffcf7c}
+#duelControls>div+div input{accent-color:#ffcf7c}
+#duelResults{margin:20px 0}
+#duelResults>div{display:grid;grid-template-columns:48px 1fr 90px 1fr 48px;align-items:center;text-align:center;gap:8px;padding:6px 0}
+#duelResults span{margin:0;height:12px}
+#duelResults span:first-of-type i{margin-left:auto}
+#duelResults span:last-of-type i{background:linear-gradient(90deg,#ffcf7c,#ef835f)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.steps a{padding:8px 14px;border-radius:20px;background:#2a2747;border:1px solid #554c74;font-weight:850;font-size:14px}
+.steps a:hover{color:#91f5dc}
+#guia article{min-width:0}
+@media(max-width:900px){nav{gap:13px}.board{gap:12px}.board>div,.powerboard,.duel{padding:16px}.band{font-size:13px}}
+@media(max-width:760px){.board{grid-template-columns:1fr}.experiment{position:static}.chapter{padding-top:34px}#duelControls{gap:8px}#duelControls>div{padding:10px}#duelControls b{font-size:16px}#duelControls label{font-size:13px}#duelResults>div{grid-template-columns:30px 1fr 56px 1fr 30px;gap:4px;font-size:13px}.prow{grid-template-columns:11% 22% 16% 1fr 30px;font-size:13px}.headrow,.prow.headrow{font-size:10px;letter-spacing:0}.band{padding:11px 3px}.band[aria-pressed=true]{box-shadow:0 0 0 1px #84efd8}.steps a{font-size:13px;padding:6px 10px}.chapter>p{font-size:16px}h1{font-size:clamp(20px,5.7vw,32px)}}
+@media(max-width:370px){.board>div,.powerboard,.duel{padding:11px}.band,.prow{font-size:11px}.headrow,.prow.headrow{font-size:9px}.steps{gap:6px}}
+#category{font-size:14px}#teste details p{max-width:850px}#teste summary{display:flex;justify-content:space-between;gap:14px}

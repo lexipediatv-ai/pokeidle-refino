@@ -4,15 +4,60 @@
 <meta name="description" content="Aprenda como funcionam potência, qualidade, IVs e refino no PokeIdle. Simule os seis atributos de um Blastoise e veja o cálculo passo a passo."><title>Guia de Atributos do PokeIdle · Lexipedia</title>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/atributos.css">
-<script defer src="assets/atributos.js"></script></head>
+<script defer src="assets/atributos.js?v=2"></script><link rel="stylesheet" href="guia.css"><script defer src="guia.js"></script></head>
 <body id="inicio"><header><div class="wrap bar">
 <a class="brand" href="./"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#ffca59" d="M12 0h8v6h6v6h6v8h-6v6h-6v6h-8v-6H6v-6H0v-8h6V6h6Z"/><path fill="#ff803f" d="M0 16h32v4h-6v6h-6v6h-8v-6H6v-6H0Z"/><path fill="#281939" d="M12 9h8v4h4v7h-4v4h-8v-4H8v-7h4Z"/><path fill="#fff7c2" d="M13 13h6v6h-6Z"/></svg>Lexipedia</a>
-<nav><a href="#lab">Simulador</a><a href="#formula">Cálculo</a><a href="#guia">Guia rápido</a></nav>
-<a class="mini" href="#guia">Ver guia ↓</a></div></header>
+<nav><a href="#qualidade">Qualidade</a><a href="#potencia">Potência</a><a href="#comparar">Comparador</a><a href="#guia">Na prática</a></nav>
+<a class="mini" href="#lab">Simular ↓</a></div></header>
 <main class="wrap">
 <div class="kicker"><i></i> POKEIDLE &nbsp; / &nbsp; GUIA DE ATRIBUTOS</div>
 <h1>Entenda sua <em>ficha</em></h1>
-<p>Por que dois Blastoise do mesmo nível têm ataques diferentes? Mude um valor por vez e compare as barras.</p>
+<p>Dois Pokémon da mesma espécie podem ter forças bem diferentes. Comece pela qualidade, veja o bônus da potência e teste qual combinação funciona melhor.</p>
+<div class="steps"><a href="#qualidade">01 · Qualidade</a><a href="#potencia">02 · Potência</a><a href="#comparar">03 · Comparar</a><a href="#lab">04 · Simular</a><a href="#guia">05 · Na prática</a><a href="#teste">Exercícios</a></div><section class="chapter" id="qualidade">
+<div class="kicker">01 &nbsp; / &nbsp; QUALIDADE</div>
+<h2>O que significa o número depois do Q?</h2>
+<p>A qualidade é sorteada uma vez e acompanha o Pokémon nas evoluções. Pense em <strong>1,000 como o ponto neutro</strong>. Abaixo dele, os seis atributos diminuem. Acima dele, todos aumentam. O HP e o SPD são mais sensíveis à mudança.</p>
+<div class="board">
+<div><h3>As 10 faixas do sorteio</h3><p>Escolha uma linha para testar um valor da faixa. A chance vale para a faixa inteira.</p>
+<div class="band headrow"><span>Qualidade</span><span>Categoria</span><span>Chance</span></div>
+<div id="bands"></div>
+<small>As duas pontas de cada linha estão incluídas. Por exemplo, 1,299 é Incomum e 1,300 é Rara.</small></div>
+<div class="experiment">
+<small>EFEITO DA QUALIDADE</small>
+<div class="line"><label for="demoQ" id="qtitle"></label><output id="demoNumber"></output></div>
+<input id="demoQ" type="range" min="800" max="1800" step="1" value="1500">
+<div class="line"><span>0,800</span><span>1,800</span></div>
+<p id="qtext" aria-live="polite"></p>
+<div id="effect"></div>
+<p>Para enxergar só o efeito da qualidade, imagine que cada atributo valia <strong>100</strong> em Q 1,000. A linha vertical marca esse ponto.</p>
+<button class="try" id="tryQ">Usar no Blastoise ↓</button>
+</div></div>
+<div class="lessons">
+<article><small>POR QUE PULA DE 1,600 PARA 1,700?</small><h3>O inicial é uma exceção</h3><p>O sorteio comum vai até 1,599 e recomeça em 1,700. Pela regra atual, o inicial recebe <strong>Q 1,600, P2 e IV 27 nos seis atributos</strong>. São 162 de 192 IVs. Iniciais antigos podem ter outros valores.</p><button class="try" id="starter">Testar o inicial evoluído ↓</button></article>
+<article><small>QUALIDADE LENDÁRIA</small><h3>Qual a chance de chegar ao topo?</h3><p>Somando as duas últimas linhas, a chance de Q 1,700 ou mais é <strong>0,96154%</strong>, cerca de 1 em 104 sorteios. Já Q 1,800 exato aparece em cerca de 1 em 347. São médias, sem garantia na próxima captura.</p><p>O rótulo “Lendária” descreve o Q. Ele não dá o multiplicador ×4 de uma espécie lendária ou mítica.</p></article>
+</div>
+</section>
+<section class="chapter" id="potencia">
+<div class="kicker">02 &nbsp; / &nbsp; POTÊNCIA</div>
+<h2>Quanto vale subir de P1 para P5?</h2>
+<p>A potência é sorteada separadamente da qualidade. Um P1 pode nascer com Q 1,800, e um P5 com Q 0,850. A potência permanece igual ao subir de nível, evoluir ou refinar.</p>
+<div class="powerboard panel">
+<div class="line"><h3>Mesmo atributo, cinco potências</h3><label class="toggle"><input type="checkbox" id="powerShiny"> Shiny ×3</label></div>
+<p>Partimos de 100 pontos em P1 comum. Ligue o shiny para combinar os multiplicadores.</p>
+<div class="prow headrow"><span>Grau</span><span>Chance</span><span>Bônus</span><span>Resultado</span></div>
+<div id="ptable"></div>
+<p id="ptext"></p>
+</div>
+<div class="lessons">
+<article><small>COMO LER A CHANCE</small><h3>P4 e P5 têm chances bem diferentes</h3><p>Em média, P4 aparece em 1 a cada 200 sorteios e P5 em 1 a cada 20.000. O P5 é 100 vezes mais raro. Na força, o salto de P4 para P5 é de <strong>60%</strong> com a mesma ficha, pois 200 ÷ 125 = 1,6.</p></article>
+<article><small>QUANDO A TABELA SE APLICA?</small><h3>Captura, inicial e ovos</h3><p>As chances são do sorteio normal. O inicial recebe P2 e os Mystery Eggs têm potência definida pelo ovo, P2, P3 ou P4. Ser shiny multiplica os atributos por 3 e não aumenta a qualidade sorteada.</p></article>
+</div></section>
+<section class="chapter" id="comparar">
+<div class="kicker">03 &nbsp; / &nbsp; LADO A LADO</div><h2>Um P1 pode ganhar de um P4?</h2>
+<p>Compare dois Blastoise comuns de nível 100, sem refino e com os mesmos IVs. Mude só potência e qualidade. Observe como a vantagem pode mudar de acordo com o atributo.</p>
+<div class="panel duel"><div id="duelControls"></div><div id="duelResults"></div><p id="verdict" aria-live="polite"></p><button class="try" id="reverse">Ver um caso com vantagem dividida</button></div>
+</section>
+<div class="chapter" id="simular"><div class="kicker">04 &nbsp; / &nbsp; SIMULADOR</div><h2>Monte sua ficha</h2><p>Teste um IV de cada vez. Compare o resultado com o exemplo inicial e abra o cálculo abaixo para conferir cada etapa.</p></div>
 <form id="lab">
 <div class="panel">
 <div class="portrait"><div><small>#009 &nbsp; · &nbsp; ÁGUA</small><h2>Blastoise</h2><label class="toggle"><input type="checkbox" id="shiny"> Shiny ×3</label></div>
@@ -20,7 +65,7 @@
 <div class="inputs">
 <div class="line"><label id="power-label">Potência</label><output id="bonus"></output></div>
 <div class="powers" id="power" role="group" aria-labelledby="power-label"></div>
-<div class="line"><label for="quality">Qualidade</label><output id="q"></output></div>
+<div class="line"><label for="quality">Qualidade <span id="category"></span></label><output id="q"></output></div>
 <input id="quality" type="range" min="800" max="1800" value="1300" step="1">
 <small id="gap" hidden>Simulação livre. Capturas comuns não sorteiam qualidade entre 1,600 e 1,700.</small><div class="line"><label for="level">Nível do Pokémon</label><output id="lv"></output></div>
 <input id="level" type="range" min="1" max="1000" value="100">
@@ -42,15 +87,22 @@
 </form>
 <details class="math" id="formula"><summary>Como o jogo chegou a esse valor?</summary>
 <p id="calc"></p><p>Some a base da espécie, o refino e o dobro do IV. Multiplique pelo nível dividido por 100, pela qualidade elevada a 0,95 para HP e SPD ou 0,8 para os demais, pela potência e pelos bônus. Arredonde no fim. Shiny multiplica por 3 e uma espécie lendária ou mítica por 4. Esses bônus se acumulam.</p>
-<p>O exemplo usa números simulados. Os limites dos controles servem para experimentar. A ficha do jogo pode mostrar a qualidade arredondada.</p></details>
-<section id="guia"><div class="kicker">GUIA RÁPIDO</div><h2>O que vale comparar?</h2>
+<p>O exemplo usa números simulados. Os controles permitem testar combinações fora do sorteio, inclusive IVs abaixo do mínimo de um shiny. Os limites dos controles servem para experimentar. A ficha do jogo pode mostrar a qualidade arredondada.</p></details>
+<section id="guia"><div class="kicker">05 &nbsp; / &nbsp; NA PRÁTICA</div><h2>O que vale comparar?</h2>
 <div class="lessons">
-<article><small>01 &nbsp; / &nbsp; POTÊNCIA</small><h3>Um bônus para os seis</h3><div class="scale"><b>P1<br>0%</b><b>P2<br>+5%</b><b>P3<br>+10%</b><b>P4<br>+25%</b><b>P5<br>+100%</b></div><p>Se o ataque vale 100 em P1, ele chega a 125 em P4 e a 200 em P5, mantendo o resto igual. A potência é fixa desde a captura.</p></article>
-<article><small>02 &nbsp; / &nbsp; QUALIDADE</small><h3>Um efeito diferente em cada grupo</h3><div class="example">Q 1,000 → 1,500</div><p>Nessa troca, HP e SPD sobem cerca de 47%. Ataques e defesas sobem cerca de 38%. A qualidade é sorteada separadamente dos IVs e permanece na evolução.</p></article>
-<article><small>03 &nbsp; / &nbsp; IVs</small><h3>Mesmo total, outro perfil</h3><div class="example">ATK 32 + SP. ATK 8 &nbsp; ⇄ &nbsp; 8 + 32</div><p>Os dois pares somam 40. O primeiro favorece golpes físicos e o segundo, especiais. Cada IV vai de 1 a 32 e permanece ao evoluir. Confira quais golpes o Pokémon usa antes de comparar o total.</p></article>
-<article><small>04 &nbsp; / &nbsp; NÍVEL E NOTA</small><h3>Mais força, mesma nota</h3><div class="example">Nv. 100 → 200 &nbsp; · &nbsp; atributos ×2</div><p>A nota de 0 a 10 compara o potencial dentro da espécie em nível padronizado. Subir de nível aumenta os atributos e o poder em combate, mas mantém a nota. Evoluir ou refinar pode aumentá-la.</p></article>
-<article><small>05 &nbsp; / &nbsp; BASE E REFINO</small><h3>Onde entra o +1?</h3><div class="example">Base 85 + refino 1 + IV 20 × 2 = 126</div><p>A espécie define a base. O refino aumenta o atributo escolhido antes dos multiplicadores. Cada atributo tem seu próprio custo acumulado de 500 × grau³ em pedras. SPD fica fora do refino.</p></article>
-<article><small>06 &nbsp; / &nbsp; NA HUNT</small><h3>Qual ataque devo priorizar?</h3><div class="example">Físico → DEF &nbsp; · &nbsp; Especial → SP. DEF</div><p>Um golpe especial usa seu SP. ATK contra a SP. DEF do alvo. Se a hunt demora, confira também a vantagem de tipo, o Prey e os abates por hora. Se o Pokémon cai cedo, observe HP e a defesa que recebe os golpes.</p></article>
+<article><small>IVs</small><h3>Mesmo total, outro perfil</h3><div class="example">ATK 32 + SP. ATK 8 &nbsp; ⇄ &nbsp; 8 + 32</div><p>Os dois pares somam 40. O primeiro favorece golpes físicos e o segundo, especiais. Cada IV vai de 1 a 32 e permanece ao evoluir. Confira quais golpes o Pokémon usa antes de comparar o total.</p></article>
+<article><small>NÍVEL E NOTA</small><h3>Mais força, mesma nota</h3><div class="example">Nv. 100 → 200 &nbsp; · &nbsp; atributos ×2</div><p>A nota de 0 a 10 compara o potencial dentro da espécie em nível padronizado. Subir de nível aumenta os atributos e o poder em combate, mas mantém a nota. Evoluir ou refinar pode aumentá-la.</p></article>
+<article><small>BASE E REFINO</small><h3>Onde entra o +1?</h3><div class="example">Base 85 + refino 1 + IV 20 × 2 = 126</div><p>A espécie define a base. O refino aumenta o atributo escolhido antes dos multiplicadores. Cada atributo tem seu próprio custo acumulado de 500 × grau³ em pedras. SPD fica fora do refino.</p></article>
+<article><small>NA HUNT</small><h3>Qual ataque devo priorizar?</h3><div class="example">Físico → DEF &nbsp; · &nbsp; Especial → SP. DEF</div><p>Um golpe especial usa seu SP. ATK contra a SP. DEF do alvo. Se a hunt demora, confira também a vantagem de tipo, o Prey e os abates por hora. Se o Pokémon cai cedo, observe HP e a defesa que recebe os golpes.</p></article>
 </div></section>
-<p class="source">Fonte · <a href="https://pokeidle.io/app" target="_blank" rel="noopener">Wiki do PokeIdle ↗</a> · Atributos, Combate, Refino e Nota. Guia independente da Lexipedia.</p>
+<section class="chapter" id="teste">
+<div class="kicker">EXERCÍCIOS</div><h2>Você sabe escolher?</h2>
+<p>Tente responder antes de abrir a explicação.</p>
+<details><summary>Q 1,299 ou 1,300? A cor nova dá um salto na força?</summary><p>O segundo é Raro e o primeiro é Incomum. A diferença de SP. ATK é de cerca de 0,06% antes do arredondamento. Numa ficha pequena, o número exibido pode até ser igual. Compare o valor exato do Q.</p></details>
+<details><summary>Dois Pokémon têm 120 IVs. Qual causa mais dano especial?</summary><p>Com a mesma espécie, nível, qualidade, potência, refino e bônus, veja o IV de SP. ATK. Com base 85 e sem refino, IV 30 dá 85 + 60 = 145 antes dos multiplicadores. IV 10 dá 85 + 20 = 105. O primeiro tem cerca de 38% a mais de SP. ATK. O dano final também depende do golpe e do alvo.</p></details>
+<details><summary>Um P5 comum ou um P1 shiny com a mesma ficha?</summary><p>O P1 shiny leva vantagem. Se o atributo de partida vale 100, o P5 comum chega a 200 e o P1 shiny chega a 300. Dividindo 300 por 200, a vantagem é de 50%. Um P5 também pode ser shiny e chegar a 600 nesse exemplo.</p></details>
+<details><summary>Um SPD alto faz o Pokémon correr mais rápido?</summary><p>Não. Na hunt, observe o IV de SPD e a velocidade base da espécie. Com IV 16, o Pokémon aproveita metade do desconto de recarga disponível para a espécie. Com IV 32, aproveita todo o desconto. No intervalo entre ataques, cada ponto de IV reduz 0,01 segundo.</p></details>
+<details><summary>Qual é o primeiro dado que devo olhar para escolher uma hunt?</summary><p>Comece pelo tipo de golpe e pelo alvo. Compare o ataque correspondente, veja se o Pokémon sobrevive e acompanhe XP por hora. Para uma hunt de XP, abater mais rápido pode render mais do que perseguir um alvo que dá muita XP por abate.</p></details>
+</section>
+<p class="source">Fontes · <a href="https://pokeidle.io/app" target="_blank" rel="noopener">Wiki do PokeIdle ↗</a> · Atributos, Combate, Refino e Nota. <a href="https://pokeidle.io/termos" target="_blank" rel="noopener">Probabilidades oficiais · seção 14 ↗</a>. Guia independente da Lexipedia.</p>
 </main><footer><div class="wrap"><a href="#lab">Simulador</a><a href="#inicio">Voltar ao topo ↑</a></div></footer></body></html>
