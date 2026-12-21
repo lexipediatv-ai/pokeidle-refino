@@ -1,0 +1,38 @@
+name: Guia de Atributos Pages
+on:
+  push:
+    branches: [main]
+    paths: ['atributos/**', '.github/workflows/atributos.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atributos-production
+  cancel-in-progress: false
+jobs:
+  publish-atributos:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar projeto Guia de Atributos
+        env:
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/pages/projects"
+          auth="Authorization: Bearer $TOKEN"
+          status=$(curl -sS -o project.json -w '%{http_code}' -H "$auth" "$api/lexipedia-atributos")
+          if [[ "$status" == 404 ]]; then
+            curl -fsS -H "$auth" -H 'Content-Type: application/json' -d '{"name":"lexipedia-atributos","production_branch":"main"}' "$api" > project.json
+          fi
+          jq -e '.success and .result.subdomain == "lexipedia-atributos.pages.dev"' project.json
+      - uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy atributos --project-name=lexipedia-atributos --branch=main
+

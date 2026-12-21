@@ -1,0 +1,42 @@
+body{background:radial-gradient(ellipse 900px 530px at 20% 12%,#302449,transparent),#121126}
+main.wrap{padding:44px 0}nav a[aria-current],output,.source a,.reset{color:#88efd8}
+h1{font-size:clamp(19px,3vw,37px);white-space:normal;line-height:1.55;margin:14px 0}
+#lab,.lessons{display:grid;grid-template-columns:2fr 3fr;gap:20px;margin:30px 0 12px}
+.panel,article{border-radius:20px;border:1px solid #494164;background:#201e38;overflow:hidden}
+.panel{box-shadow:0 6px #0e0d1e}
+.portrait{display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:relative;background:radial-gradient(circle at 76% 60%,#568aae 0,#39436d 24%,transparent 56%),linear-gradient(125deg,#292341,#40377a);border-bottom:1px solid #655489}
+.portrait img{width:54%;height:214px;object-fit:contain;filter:drop-shadow(0 10px 5px #100b324d)}
+.portrait h2{margin:7px 0 16px;font-size:30px}
+small{font-size:13px;letter-spacing:.6px;color:#ffcf77;font-weight:950}
+.toggle{display:inline-flex;align-items:center;gap:6px;background:#15142b99;border:1px solid #9583b6;padding:6px 10px;border-radius:9px;color:#ffda87;font-weight:900;cursor:pointer}
+input{accent-color:#83efd6;cursor:pointer}input[type=checkbox]{margin:0;width:16px;height:16px}
+.inputs,.stats,article{padding:24px}
+.line,.powers,.tune,.scale{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:850}
+.inputs .line:not(:first-child){margin-top:17px}
+.powers,.scale{margin-top:10px}
+.powers button,.scale b{flex:1;border-radius:8px;padding:9px 0;background:#322d50;border:1px solid #554c74;font-weight:900}
+.powers button[aria-pressed=true]{background:#ffcb72;color:#20142b;border-color:#ffdf9e;box-shadow:0 3px #a85736}
+input[type=range]{width:100%;margin:7px 0 0;display:block;min-height:23px}
+.reset{margin-top:22px;font-size:14px;font-weight:800}
+.stats h2{margin:0;font-size:25px;letter-spacing:-.6px}
+.stats p{font-size:15px;margin:5px 0}
+#rows{margin:16px 0}
+#rows button{display:grid;grid-template-columns:67px 1fr 56px 50px;gap:10px;width:100%;align-items:center;text-align:left;border:1px solid transparent;border-radius:9px;padding:8px 10px;font-size:15px}
+#rows button:hover,.powers button:hover{border-color:#988abb}
+#rows button[aria-pressed=true]{background:#373455;border-color:#8976c7}
+#rows strong,#rows small{text-align:right;font-variant-numeric:tabular-nums}
+#rows small{color:#d1c4ff}
+.track{display:block;background:#110f26;border-radius:6px;height:12px;padding:2px}
+.track i{display:block;background:linear-gradient(90deg,#3ab6b2,#86f3cb);height:100%;border-radius:5px}
+[aria-pressed=true] .track i{background:linear-gradient(90deg,#f18c49,#ffdc72)}
+.focus{background:#16152c;border-radius:14px;padding:17px 20px;border:1px solid #494467}
+.focus b{font-size:18px;color:#ffcd73}
+.tune{margin-top:16px;gap:24px;font-size:14px}.tune>div{flex:1;min-width:0}
+#calc,.example{color:#8cf2da;font-weight:850}
+#guia{scroll-margin-top:95px;padding-top:52px}.lessons{grid-template-columns:repeat(2,1fr)}
+article h3{font-size:21px;margin:6px 0}.scale,.example{margin:16px 0}.scale b{text-align:center;font-size:14px;line-height:1.3;background:#16152b;color:#d9c8f7}.scale b:nth-child(2){color:#95efa1}.scale b:nth-child(3){color:#7ec8ff}.scale b:nth-child(4){color:#de9aff}.scale b:last-child{color:#ffcc68}
+.source{font-size:14px;margin-top:30px}
+@media(max-width:900px){#lab{grid-template-columns:1fr 1.45fr;gap:12px}.inputs,.stats,article{padding:15px}.portrait{padding:0 4%}.portrait img{width:48%}.tune{gap:12px}.focus{padding:14px}}
+@media(max-width:760px){main.wrap{padding:27px 0}#lab,.lessons{grid-template-columns:1fr}.portrait img{height:154px}.portrait{padding:0 6%}.portrait h2{font-size:25px}.stats h2{font-size:20px}#rows button{grid-template-columns:55px 1fr 42px 41px;font-size:13px;padding:10px 4px;gap:5px}small,#rows small{font-size:12px}.tune{display:grid;grid-template-columns:1fr 1fr}.line{flex-wrap:wrap}.math summary{font-size:16px}.brand{font-size:18px}}
+@media(max-width:410px){.tune{grid-template-columns:1fr}.portrait img{width:44%}.scale{gap:4px}.scale b{font-size:12px}}
+#lab,#formula{scroll-margin-top:95px} @media(max-width:390px){.bar .brand{font-size:17px;gap:6px}.mini{font-size:13px}}
