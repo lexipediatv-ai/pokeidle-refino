@@ -1,0 +1,27 @@
+#aula{margin:24px 0 44px;font:16px/1.5 Nunito,sans-serif;color:#fff6ed}
+#aula button{font:800 15px Nunito,sans-serif;background:#362744;color:#f9eaff;border:1px solid #715577;border-radius:9px;padding:11px 14px;cursor:pointer}
+#aula button:hover{border-color:#ffca59}
+#aula button[aria-pressed=true],#aula #nextLesson{background:#ffca59;color:#301b34;border-color:#ffdf86}
+#aula button:disabled{opacity:.45;cursor:default}
+.choices,.lessonfoot,.who{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.choices button{flex:auto}
+.lessonbox{display:grid;grid-template-columns:4fr 6fr;margin:14px 0;background:#30203e;border:2px solid #795278;border-radius:16px;overflow:hidden;box-shadow:0 5px #190f26}
+.explain,.results{padding:clamp(16px,2.3vw,32px)}
+.results{background:#21172f}
+#aula h2{font:900 26px/1.2 Nunito,sans-serif;color:#ffdc88;margin:14px 0}
+#aula p{font:16px/1.5 Nunito,sans-serif;color:#e5d9f1;margin:12px 0}
+#aula strong{display:block;border-left:3px solid #76e4b8;padding-left:12px;color:#94f1c6}
+.who img{image-rendering:pixelated;object-fit:contain}
+.who b{font-size:21px}
+.who span,.statline small{color:#cbbad9;font-size:13px}
+#pair,.statline{display:grid;grid-template-columns:1.18fr 1fr 1fr;align-items:center;gap:10px;font-size:14px;font-weight:800}
+#pair span:first-child{grid-column:2;color:#e1c2ff}
+#pair span:last-child{color:#93f1c7}
+.statline{padding:7px 0;border-bottom:1px solid #473552}
+.statline small{display:block;line-height:1}
+.statline b{background:linear-gradient(90deg,#8153ba var(--len),#382949 0);border-radius:5px;text-align:right;padding:3px 7px}
+.statline b:last-child{background:linear-gradient(90deg,#20785f var(--len),#382949 0)}
+#aula #why{margin-bottom:0;font-size:15px}
+.lessonfoot{justify-content:space-between;padding-top:6px}
+@media(max-width:820px){.lessonbox{grid-template-columns:1fr}.choices{display:grid;grid-template-columns:1fr 1fr}#aula button{font-size:14px;padding:10px 6px}#pair,.statline{font-size:13px;gap:6px}.lessonfoot span{font-size:12px}}
+.lessonbox{scroll-margin-top:84px}

@@ -4,16 +4,23 @@
 <meta name="description" content="Aprenda como funcionam potência, qualidade, IVs e refino no PokeIdle. Simule os seis atributos de um Blastoise e veja o cálculo passo a passo."><title>Guia de Atributos do PokeIdle · Lexipedia</title>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/atributos.css">
-<script defer src="assets/atributos.js?v=2"></script><link rel="stylesheet" href="guia.css"><script defer src="guia.js"></script></head>
+<script defer src="assets/atributos.js?v=2"></script><link rel="stylesheet" href="guia.css"><script defer src="guia.js"></script><link rel="stylesheet" href="aula.css"><script defer src="aula.js"></script></head>
 <body id="inicio"><header><div class="wrap bar">
 <a class="brand" href="./"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#ffca59" d="M12 0h8v6h6v6h6v8h-6v6h-6v6h-8v-6H6v-6H0v-8h6V6h6Z"/><path fill="#ff803f" d="M0 16h32v4h-6v6h-6v6h-8v-6H6v-6H0Z"/><path fill="#281939" d="M12 9h8v4h4v7h-4v4h-8v-4H8v-7h4Z"/><path fill="#fff7c2" d="M13 13h6v6h-6Z"/></svg>Lexipedia</a>
 <nav><a href="#qualidade">Qualidade</a><a href="#potencia">Potência</a><a href="#comparar">Comparador</a><a href="#guia">Na prática</a></nav>
 <a class="mini" href="#lab">Simular ↓</a></div></header>
 <main class="wrap">
 <div class="kicker"><i></i> POKEIDLE &nbsp; / &nbsp; GUIA DE ATRIBUTOS</div>
-<h1>Entenda sua <em>ficha</em></h1>
-<p>Dois Pokémon da mesma espécie podem ter forças bem diferentes. Comece pela qualidade, veja o bônus da potência e teste qual combinação funciona melhor.</p>
-<div class="steps"><a href="#qualidade">01 · Qualidade</a><a href="#potencia">02 · Potência</a><a href="#comparar">03 · Comparar</a><a href="#lab">04 · Simular</a><a href="#guia">05 · Na prática</a><a href="#teste">Exercícios</a></div><section class="chapter" id="qualidade">
+<h1>Como ler a <em>ficha</em></h1><p>Qual Blastoise você escolheria? Compare A e B no nível 100. Comece pela potência e veja o que muda em cada atributo.</p><div id="aula">
+<div class="choices" aria-label="Escolha o que comparar"></div>
+<div class="lessonbox">
+<div class="explain"><div class="who"><img width="78" height="78" src="assets/blastoise.png" alt="Blastoise"><div><b>Blastoise</b><br><span>Nível 100 · sem refino</span></div></div>
+<h2 id="question"></h2><p id="plain"></p><strong id="take"></strong></div>
+<div class="results" aria-live="polite"><div id="pair"></div><div id="numbers"></div><p id="why"></p></div>
+</div>
+<div class="lessonfoot"><button id="prevLesson">← Voltar</button><span id="countLesson"></span><button id="nextLesson"></button></div>
+</div>
+<h2>Guia de consulta</h2><div class="steps"><a href="#qualidade">01 · Qualidade</a><a href="#potencia">02 · Potência</a><a href="#comparar">03 · Comparar</a><a href="#lab">04 · Simular</a><a href="#guia">05 · Na prática</a><a href="#teste">Exercícios</a></div><section class="chapter" id="qualidade">
 <div class="kicker">01 &nbsp; / &nbsp; QUALIDADE</div>
 <h2>O que significa o número depois do Q?</h2>
 <p>A qualidade é sorteada uma vez e acompanha o Pokémon nas evoluções. Pense em <strong>1,000 como o ponto neutro</strong>. Abaixo dele, os seis atributos diminuem. Acima dele, todos aumentam. O HP e o SPD são mais sensíveis à mudança.</p>
@@ -39,7 +46,7 @@
 </section>
 <section class="chapter" id="potencia">
 <div class="kicker">02 &nbsp; / &nbsp; POTÊNCIA</div>
-<h2>Quanto vale subir de P1 para P5?</h2>
+<h2>Qual é o bônus de cada potência?</h2>
 <p>A potência é sorteada separadamente da qualidade. Um P1 pode nascer com Q 1,800, e um P5 com Q 0,850. A potência permanece igual ao subir de nível, evoluir ou refinar.</p>
 <div class="powerboard panel">
 <div class="line"><h3>Mesmo atributo, cinco potências</h3><label class="toggle"><input type="checkbox" id="powerShiny"> Shiny ×3</label></div>
